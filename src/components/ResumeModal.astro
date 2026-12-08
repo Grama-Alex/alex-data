@@ -104,9 +104,12 @@ import { profile, projects, workExperience, education, certifications, languages
             </div>
           ))}
           {certifications.map((c) => (
-            <div class="text-xs mt-1">
+            <div class="text-xs mt-1.5">
               <div class="font-bold text-brand2">{c.title}</div>
-              <div class="text-muted">{c.issuer} • {c.date} • ID: {c.credentialId}</div>
+              <div class="text-muted">
+                {c.issuer} • {c.validUntil ? `${c.date} – ${c.validUntil}` : c.date} • ID: {c.credentialId}
+                {c.certificationNumber ? ` • Cert #: ${c.certificationNumber}` : ''}
+              </div>
             </div>
           ))}
         </div>

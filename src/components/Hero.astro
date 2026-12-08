@@ -23,8 +23,8 @@ const toolImages: Record<string, ImageMetadata> = {
     <!-- Primary Hero Bento Card -->
     <div class="spotlight-card reveal is-visible p-6 md:p-8 rounded-2xl bg-gradient-to-b from-panel/95 to-panel2/95 border border-white/10 shadow-soft flex flex-col justify-between gap-6">
       <div class="grid gap-4">
-        <!-- Availability Pill -->
-        <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Availability & Featured Certification Pills -->
+        <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand/10 border border-brand/30 text-brand2">
             <span class="relative flex h-2 w-2">
               <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-brand2 opacity-75"></span>
@@ -32,7 +32,15 @@ const toolImages: Record<string, ImageMetadata> = {
             </span>
             {profile.availability}
           </span>
-          <span class="font-mono text-xs text-muted">Data Analyst • Portfolio</span>
+          <a
+            href={profile.featuredCert.href}
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/10 border border-amber-400/35 text-amber-300 hover:bg-amber-400/20 hover:border-amber-300/60 transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 19.9l1.1-6.5L2.6 8.8l6.5-.9L12 2z" />
+            </svg>
+            Power BI Certified
+          </a>
         </div>
 
         <!-- Headline -->
@@ -107,6 +115,7 @@ const toolImages: Record<string, ImageMetadata> = {
                     width={96}
                     height={96}
                     format="webp"
+                    loading="eager"
                     class="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)] grayscale-[25%] group-hover:grayscale-0 transition-all"
                   />
                 </div>
@@ -126,6 +135,7 @@ const toolImages: Record<string, ImageMetadata> = {
                     width={96}
                     height={96}
                     format="webp"
+                    loading="eager"
                     class="w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>

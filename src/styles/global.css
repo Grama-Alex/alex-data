@@ -182,7 +182,13 @@
   transform: scaleX(0);
 }
 
-/* Animated filter cards */
+/* Animated filter cards & rock-solid active filter pill contrast */
+[data-filter-btn][aria-selected="true"] {
+  background: linear-gradient(135deg, var(--color-brand), var(--color-brand2));
+  color: var(--color-bg) !important;
+  box-shadow: var(--shadow-soft);
+}
+
 .project-card {
   transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }

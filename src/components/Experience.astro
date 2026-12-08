@@ -87,22 +87,65 @@ import { workExperience, education, certifications, languages } from '../data/po
           ))}
         </div>
 
-        <div class="grid gap-3 pt-3 border-t border-white/10">
-          <h3 class="font-extrabold text-lg text-text">Certifications</h3>
+        <div id="certifications" class="grid gap-3 pt-3 border-t border-white/10 scroll-mt-24">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-extrabold text-lg text-text">Certifications</h3>
+            <span class="font-mono text-[11px] text-muted">{certifications.length} Verified</span>
+          </div>
           {certifications.map((cert) => (
-            <div class="p-4 rounded-xl bg-gradient-to-br from-brand/10 via-white/[0.03] to-brand2/5 border border-brand/30 grid gap-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <b class="text-sm text-text">{cert.title}</b>
-                <span class="font-mono text-[11px] text-muted">{cert.date}</span>
+            <div
+              class={`p-4 rounded-xl grid gap-2 transition-colors ${
+                cert.featured
+                  ? 'bg-gradient-to-br from-amber-400/12 via-brand/10 to-brand2/10 border border-amber-400/40 shadow-[0_0_24px_rgba(251,191,36,0.08)]'
+                  : 'bg-gradient-to-br from-brand/10 via-white/[0.03] to-brand2/5 border border-brand/30'
+              }`}
+            >
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="grid gap-0.5">
+                  {cert.featured && (
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      Active • Official Microsoft Credential
+                    </span>
+                  )}
+                  <b class="text-sm text-text leading-snug">{cert.title}</b>
+                </div>
+                <span class="font-mono text-[11px] text-muted shrink-0">
+                  {cert.validUntil ? `${cert.date} – ${cert.validUntil}` : cert.date}
+                </span>
               </div>
-              <div class="text-xs text-muted">{cert.issuer}</div>
+
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                <span class="font-semibold text-text/90">{cert.issuer}</span>
+                <span>•</span>
+                <span class="font-mono text-[11px]">ID: {cert.credentialId}</span>
+                {cert.certificationNumber && (
+                  <>
+                    <span>•</span>
+                    <span class="font-mono text-[11px]">Cert #: {cert.certificationNumber}</span>
+                  </>
+                )}
+              </div>
+
+              {cert.skillsMeasured && cert.skillsMeasured.length > 0 && (
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {cert.skillsMeasured.map((skill) => (
+                    <span class="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-bg/65 border border-white/10 text-muted">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              )}
+
               <a
                 href={cert.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-mono text-xs text-brand2 hover:underline inline-flex items-center gap-1 mt-0.5 w-fit"
+                class={`font-mono text-xs font-semibold hover:underline inline-flex items-center gap-1 mt-1 w-fit ${
+                  cert.featured ? 'text-amber-300' : 'text-brand2'
+                }`}
               >
-                Verify Credential ({cert.credentialId}) ↗
+                {cert.verifyLabel} ↗
               </a>
             </div>
           ))}

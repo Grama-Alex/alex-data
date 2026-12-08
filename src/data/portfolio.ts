@@ -38,10 +38,14 @@ export const profile = {
   name: 'Grama Alex',
   firstName: 'Alex',
   role: 'Data Analyst',
-  tagline: 'Engineering Student • Data Analyst',
+  tagline: 'Microsoft Certified Power BI Analyst • Engineering Student',
   availability: 'Open to Junior Data Analyst Roles',
+  featuredCert: {
+    shortLabel: 'Microsoft Certified: Power BI Data Analyst Associate',
+    href: '#certifications',
+  },
   headline: 'Solving real-world problems using data.',
-  bio: 'Detail-oriented Data Analyst with a technical background in computer systems and electrical engineering. I transform raw, messy datasets into clean SQL models, statistical insights, and decision-ready dashboards.',
+  bio: 'Microsoft Certified Power BI Data Analyst Associate with a technical background in computer systems and electrical engineering. I transform raw, messy datasets into clean SQL models, statistical insights, and decision-ready BI dashboards.',
   email: 'alex.grama.stefan@gmail.com',
   phone: '+40 750 487 171',
   location: 'Hunedoara / Timișoara, Romania',
@@ -135,14 +139,14 @@ export const toolStack = [
 
 export const skillGroups = [
   {
+    category: 'BI & Visualization',
+    accent: 'brand2' as const,
+    skills: ['Power BI (Certified)', 'DAX & Data Modeling', 'Power Query', 'Tableau Public', 'Excel Pivot & Slicers'],
+  },
+  {
     category: 'Data & Querying',
     accent: 'brand' as const,
     skills: ['SQL (MySQL)', 'CTEs & Window Functions', 'Regex Validation', 'Data Cleaning & ETL', 'CASE Logic'],
-  },
-  {
-    category: 'BI & Visualization',
-    accent: 'brand2' as const,
-    skills: ['Tableau Public', 'Excel Dashboards', 'PivotTables & Slicers', 'Data Storytelling', 'KPI Reporting'],
   },
   {
     category: 'Analytics & Code',
@@ -152,7 +156,7 @@ export const skillGroups = [
   {
     category: 'Business & ERP Tools',
     accent: 'brand2' as const,
-    skills: ['SAP Inventory', 'Microsoft Dynamics NAV', 'JIRA Workflow Tracking', 'Retail KPIs & ATV', 'Inventory Optimization'],
+    skills: ['SAP Inventory', 'Microsoft Dynamics NAV', 'JIRA Workflow Tracking', 'Retail KPIs & ATV', 'Power BI Governance'],
   },
 ];
 
@@ -420,13 +424,45 @@ export const education = [
   },
 ];
 
-export const certifications = [
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  date: string;
+  validUntil?: string;
+  credentialId: string;
+  certificationNumber?: string;
+  url: string;
+  verifyLabel: string;
+  featured?: boolean;
+  skillsMeasured?: string[];
+}
+
+export const certifications: CertificationItem[] = [
+  {
+    title: 'Microsoft Certified: Power BI Data Analyst Associate',
+    issuer: 'Microsoft',
+    date: 'Sep 2026',
+    validUntil: 'Sep 2027',
+    credentialId: '3C904BA66BC79CBB',
+    certificationNumber: 'A5230C-3FBCD4',
+    url: 'https://learn.microsoft.com/en-us/users/gramaalex-9592/credentials/3c904ba66bc79cbb',
+    verifyLabel: 'Verify on Microsoft Learn',
+    featured: true,
+    skillsMeasured: [
+      'Prepare the data',
+      'Model the data',
+      'Visualize & analyze data',
+      'Manage & secure Power BI',
+    ],
+  },
   {
     title: 'Google Data Analytics Specialisation',
     issuer: 'Coursera / Google',
     date: 'Oct 2023',
     credentialId: 'J452V97G9K7T',
     url: 'https://www.coursera.org/account/accomplishments/specialization/certificate/J452V97G9K7T',
+    verifyLabel: 'Verify on Coursera',
+    skillsMeasured: ['Data Cleaning', 'SQL & Spreadsheets', 'R Programming', 'Tableau Visualization'],
   },
 ];
 
