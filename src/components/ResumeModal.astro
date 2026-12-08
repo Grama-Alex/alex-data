@@ -1,0 +1,135 @@
+---
+import { profile, projects, workExperience, education, certifications, languages } from '../data/portfolio';
+---
+
+<dialog id="resumeModal" class="custom-modal" aria-labelledby="resumeModalTitle">
+  <div class="modal-surface rounded-2xl bg-panel border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.78)] overflow-hidden max-h-[90vh] flex flex-col">
+    <!-- Top Controls -->
+    <div class="no-print px-6 py-4 border-b border-white/10 bg-panel2/95 flex items-center justify-between gap-3">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-brand2">Curriculum Vitae</div>
+        <h3 id="resumeModalTitle" class="text-lg font-extrabold text-text">{profile.name} — {profile.role}</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="printResumeBtn"
+          class="btn-sheen cursor-pointer px-3.5 py-2 rounded-xl text-xs font-bold text-bg bg-gradient-to-br from-brand to-brand2 shadow-soft hover:opacity-95 transition-opacity inline-flex items-center gap-1.5"
+        >
+          Print / Save PDF
+        </button>
+        <button
+          type="button"
+          data-close-modal
+          aria-label="Close resume preview"
+          class="cursor-pointer w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center text-muted hover:text-text transition-colors"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean ATS-Style Resume Preview -->
+    <div class="p-6 md:p-8 overflow-y-auto bg-[#0d111b] grid gap-6 text-sm">
+      <header class="text-center pb-5 border-b border-white/10 grid gap-1">
+        <h2 class="text-2xl font-extrabold tracking-wide uppercase text-text">{profile.name}</h2>
+        <div class="font-mono text-xs uppercase tracking-[0.16em] text-brand2 font-semibold">{profile.role}</div>
+        <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-muted mt-2">
+          <span>{profile.phone}</span>
+          <span>•</span>
+          <a href={`mailto:${profile.email}`} class="hover:text-brand2">{profile.email}</a>
+          <span>•</span>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-brand2">LinkedIn</a>
+          <span>•</span>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hover:text-brand2">GitHub</a>
+        </div>
+      </header>
+
+      <section class="grid gap-1.5">
+        <h4 class="font-mono text-xs uppercase tracking-widest text-brand font-bold border-b border-white/10 pb-1">
+          Summary
+        </h4>
+        <p class="text-muted leading-relaxed">{profile.bio}</p>
+      </section>
+
+      <section class="grid gap-3">
+        <h4 class="font-mono text-xs uppercase tracking-widest text-brand font-bold border-b border-white/10 pb-1">
+          Technical Projects
+        </h4>
+        <div class="grid gap-3">
+          {projects.map((p) => (
+            <div class="grid gap-1">
+              <div class="font-bold text-text">
+                {p.tool}: <span class="text-brand2">{p.title}</span>
+              </div>
+              <p class="text-xs text-muted">{p.summary}</p>
+              <ul class="list-disc pl-5 text-xs text-muted space-y-0.5">
+                {p.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="grid gap-3">
+        <h4 class="font-mono text-xs uppercase tracking-widest text-brand font-bold border-b border-white/10 pb-1">
+          Work Experience
+        </h4>
+        <div class="grid gap-3">
+          {workExperience.map((job) => (
+            <div class="grid gap-1">
+              <div class="flex flex-wrap justify-between gap-2">
+                <b class="text-text">{job.role} — {job.company}</b>
+                <span class="font-mono text-xs text-muted">{job.period}</span>
+              </div>
+              <ul class="list-disc pl-5 text-xs text-muted space-y-0.5">
+                {job.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="grid sm:grid-cols-2 gap-5 pt-2 border-t border-white/10">
+        <div class="grid gap-2">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-brand font-bold">Education &amp; Certification</h4>
+          {education.map((e) => (
+            <div class="text-xs">
+              <div class="font-bold text-text">{e.institution}</div>
+              <div class="text-muted">{e.degree} ({e.period})</div>
+            </div>
+          ))}
+          {certifications.map((c) => (
+            <div class="text-xs mt-1">
+              <div class="font-bold text-brand2">{c.title}</div>
+              <div class="text-muted">{c.issuer} • {c.date} • ID: {c.credentialId}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="grid gap-2 content-start">
+          <h4 class="font-mono text-xs uppercase tracking-widest text-brand font-bold">Languages</h4>
+          <ul class="text-xs text-muted space-y-1">
+            {languages.map((l) => (
+              <li><strong class="text-text">{l.name}</strong> — {l.level}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const resumeModal = document.getElementById('resumeModal') as HTMLDialogElement | null;
+  document.querySelectorAll('[data-open-resume]').forEach((btn) => {
+    btn.addEventListener('click', () => resumeModal?.showModal());
+  });
+  document.getElementById('printResumeBtn')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

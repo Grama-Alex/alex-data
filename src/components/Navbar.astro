@@ -1,0 +1,152 @@
+---
+import { profile } from '../data/portfolio';
+
+const navItems = [
+  { label: 'Home', href: '#home' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-bg/75 backdrop-blur-xl border-b border-white/10">
+  <div class="max-w-[1100px] mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <a href="#home" class="group flex items-center gap-2.5 font-extrabold tracking-tight text-base">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-brand2 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-br from-brand to-brand2 shadow-[0_0_16px_rgba(124,156,255,0.95)]"></span>
+      </span>
+      <span class="group-hover:text-brand2 transition-colors">{profile.name}</span>
+      <span class="hidden sm:inline-block font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-muted">
+        data
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1 text-sm font-semibold" aria-label="Primary Navigation">
+      {navItems.map((item) => (
+        <a
+          data-nav-link
+          href={item.href}
+          class="px-3 py-1.5 rounded-lg text-muted hover:text-text hover:bg-white/5 transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden md:flex items-center gap-2.5">
+      <button
+        type="button"
+        data-open-resume
+        class="cursor-pointer px-3 py-2 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:bg-white/10 hover:border-brand/40 transition-all flex items-center gap-1.5"
+      >
+        <svg class="w-4 h-4 text-brand2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        CV
+      </button>
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-3 py-2 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:bg-white/10 hover:border-brand/40 transition-all"
+      >
+        GitHub
+      </a>
+      <a
+        href="#contact"
+        class="btn-sheen px-3.5 py-2 rounded-xl text-sm font-bold text-bg bg-gradient-to-br from-brand to-brand2 shadow-soft hover:opacity-95 transition-opacity"
+      >
+        Contact me
+      </a>
+    </div>
+
+    <button
+      id="burger"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+      class="md:hidden w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
+    >
+      <svg id="burgerIconOpen" class="w-5 h-5 text-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+      <svg id="burgerIconClose" class="w-5 h-5 text-text hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobileMenu"
+    class="md:hidden hidden max-w-[1100px] mx-auto px-5 pb-4 pt-2 border-t border-white/10 bg-bg/95 backdrop-blur-xl"
+  >
+    <div class="grid gap-1">
+      {navItems.map((item) => (
+        <a
+          data-mobile-link
+          href={item.href}
+          class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-muted hover:bg-white/5 hover:text-text transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+    <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10">
+      <button
+        type="button"
+        data-open-resume
+        class="px-3.5 py-2 rounded-xl text-sm font-bold border border-white/10 bg-white/5"
+      >
+        View CV
+      </button>
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-3.5 py-2 rounded-xl text-sm font-bold border border-white/10 bg-white/5"
+      >
+        GitHub
+      </a>
+      <a
+        data-mobile-link
+        href="#contact"
+        class="px-3.5 py-2 rounded-xl text-sm font-bold text-bg bg-gradient-to-br from-brand to-brand2"
+      >
+        Contact me
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('burgerIconOpen');
+  const iconClose = document.getElementById('burgerIconClose');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!mobileMenu || !burger) return;
+    mobileMenu.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    burger.setAttribute('aria-expanded', String(open));
+  };
+
+  burger?.addEventListener('click', () => {
+    const isHidden = mobileMenu?.classList.contains('hidden');
+    setMenuOpen(Boolean(isHidden));
+  });
+
+  document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

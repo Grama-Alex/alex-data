@@ -1,0 +1,333 @@
+---
+import { projects } from '../data/portfolio';
+
+const filters = ['All', 'SQL', 'Excel', 'R', 'Tableau'] as const;
+---
+
+<section id="projects" class="py-16">
+  <div class="max-w-[1100px] mx-auto px-5">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-[0.14em] text-brand2">Selected Work</div>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">Data Analytics Projects</h2>
+        <p class="text-muted text-sm md:text-base max-w-[60ch] mt-1">
+          Hands-on projects demonstrating data cleaning, statistical testing, and interactive storytelling. Click{' '}
+          <span class="text-text font-semibold">Case Study</span> on any card for methodology &amp; code previews.
+        </p>
+      </div>
+
+      <!-- Interactive Tool Filter Bar -->
+      <div
+        class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-panel/90 border border-white/10 self-start md:self-auto"
+        role="tablist"
+        aria-label="Filter projects by tool"
+      >
+        {filters.map((filter, idx) => {
+          const count = filter === 'All' ? projects.length : projects.filter((p) => p.tool === filter).length;
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-filter-btn={filter}
+              class={`cursor-pointer px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                idx === 0
+                  ? 'bg-gradient-to-br from-brand to-brand2 text-bg shadow-soft'
+                  : 'text-muted hover:text-text hover:bg-white/5'
+              }`}
+            >
+              <span>{filter}</span>
+              <span class="font-mono text-[10px] opacity-80">({count})</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Project Grid -->
+    <div class="reveal mt-6 grid gap-5 md:grid-cols-2" id="projectsGrid">
+      {projects.map((project) => (
+        <article
+          id={project.id}
+          data-project-tool={project.tool}
+          class="project-card spotlight-card rounded-2xl bg-panel/90 border border-white/10 shadow-soft flex flex-col overflow-hidden"
+        >
+          <!-- Visual Preview Banner -->
+          <div class="relative h-48 bg-gradient-to-br from-[#151c33] via-panel2 to-[#0d1526] border-b border-white/10 overflow-hidden group">
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <!-- Graceful SVG Fallback if remote GitHub image is unavailable -->
+            <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-brand/15 via-panel2 to-brand2/10">
+              <span class="font-mono text-xs uppercase tracking-widest text-brand2 mb-1">{project.tool} Project</span>
+              <span class="text-lg font-bold text-text">{project.title}</span>
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent opacity-80 pointer-events-none"></div>
+
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg bg-bg/85 backdrop-blur-md border border-brand/40 text-brand2 shadow-soft">
+                {project.tool}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              data-open-case={project.id}
+              class="cursor-pointer absolute top-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-bg/85 backdrop-blur-md border border-white/15 hover:border-brand2/60 text-text hover:text-brand2 transition-all inline-flex items-center gap-1.5 shadow-soft"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              Case Study
+            </button>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="grid gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-muted">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div>
+                <h3 class="text-lg font-extrabold tracking-tight text-text">{project.title}</h3>
+                <p class="text-xs font-medium text-brand/90 mt-0.5">{project.subtitle}</p>
+              </div>
+
+              <p class="text-muted text-sm leading-relaxed">{project.summary}</p>
+
+              <ul class="text-muted text-sm space-y-1.5">
+                {project.bullets.map((bullet) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand2 shrink-0"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Action Links -->
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
+              {project.links.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all inline-flex items-center gap-1 ${
+                    link.primary
+                      ? 'bg-brand/15 border border-brand/40 text-text hover:bg-brand/25 hover:border-brand2/60'
+                      : 'bg-white/[0.04] border border-white/10 text-muted hover:text-text hover:bg-white/10'
+                  }`}
+                >
+                  {link.label}
+                  <span aria-hidden="true" class="text-[10px]">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Case Study Modals (one dialog per project for zero client JS bloat) -->
+  {projects.map((project) => (
+    <dialog
+      id={`case-modal-${project.id}`}
+      class="custom-modal"
+      aria-labelledby={`case-title-${project.id}`}
+    >
+      <div class="modal-surface rounded-2xl bg-panel border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden max-h-[88vh] flex flex-col">
+        <!-- Modal Header -->
+        <div class="px-6 py-4 border-b border-white/10 bg-panel2/90 flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-brand/15 border border-brand/40 text-brand2">
+                {project.tool} Case Study
+              </span>
+              <span class="text-xs text-muted">{project.subtitle}</span>
+            </div>
+            <h3 id={`case-title-${project.id}`} class="text-xl font-extrabold text-text mt-1">
+              {project.title}
+            </h3>
+          </div>
+          <button
+            type="button"
+            data-close-modal
+            aria-label="Close case study modal"
+            class="cursor-pointer w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center text-muted hover:text-text transition-colors shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 overflow-y-auto grid gap-5">
+          <div class="grid gap-3 md:grid-cols-3">
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-brand2 font-bold mb-1.5">
+                01. Business Problem
+              </div>
+              <p class="text-sm text-muted leading-relaxed">{project.caseStudy.problem}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-brand font-bold mb-1.5">
+                02. Methodology
+              </div>
+              <p class="text-sm text-muted leading-relaxed">{project.caseStudy.methodology}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-bold mb-1.5">
+                03. Analytical Outcome
+              </div>
+              <p class="text-sm text-muted leading-relaxed">{project.caseStudy.impact}</p>
+            </div>
+          </div>
+
+          {project.caseStudy.codeSnippet && (
+            <div class="rounded-xl bg-[#090c14] border border-white/10 overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+                <span class="font-mono text-xs text-muted">{project.caseStudy.codeTitle}</span>
+                <button
+                  type="button"
+                  data-copy={project.caseStudy.codeSnippet}
+                  data-copy-label={`${project.tool} snippet`}
+                  class="cursor-pointer font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-brand2 transition-colors"
+                >
+                  Copy code
+                </button>
+              </div>
+              <pre class="p-4 text-xs md:text-[13px] font-mono text-text/90 overflow-x-auto leading-relaxed"><code>{project.caseStudy.codeSnippet}</code></pre>
+            </div>
+          )}
+
+          {project.caseStudy.chartBars && (
+            <div class="p-5 rounded-xl bg-[#090c14] border border-white/10 grid gap-3.5">
+              <div>
+                <div class="font-bold text-sm text-text">{project.caseStudy.chartTitle}</div>
+                {project.caseStudy.chartNote && (
+                  <p class="text-xs text-muted mt-0.5">{project.caseStudy.chartNote}</p>
+                )}
+              </div>
+              <div class="grid gap-3">
+                {project.caseStudy.chartBars.map((bar) => (
+                  <div class="grid gap-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-text font-medium">{bar.label}</span>
+                      <span class="font-mono text-brand2 font-semibold">{bar.display}</span>
+                    </div>
+                    <div class="h-2.5 rounded-full bg-white/5 overflow-hidden border border-white/5">
+                      <div
+                        class={`h-full rounded-full ${
+                          bar.accent === 'brand2'
+                            ? 'bg-gradient-to-r from-brand to-brand2'
+                            : 'bg-gradient-to-r from-indigo-500 to-brand'
+                        }`}
+                        style={`width: ${bar.value}%;`}
+                      ></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <div class="flex flex-wrap gap-2">
+              {project.links.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`text-xs font-bold px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1.5 ${
+                    link.primary
+                      ? 'bg-gradient-to-br from-brand to-brand2 text-bg shadow-soft hover:opacity-95'
+                      : 'bg-white/5 border border-white/10 text-text hover:bg-white/10'
+                  }`}
+                >
+                  {link.label} ↗
+                </a>
+              ))}
+            </div>
+            <button
+              type="button"
+              data-close-modal
+              class="cursor-pointer text-xs font-semibold px-3.5 py-2 rounded-xl text-muted hover:text-text hover:bg-white/5 transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  ))}
+</section>
+
+<script>
+  // Interactive Filter Tabs
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+  const projectCards = document.querySelectorAll<HTMLElement>('[data-project-tool]');
+
+  const applyFilter = (selected: string) => {
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.filterBtn === selected;
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.classList.toggle('bg-gradient-to-br', isActive);
+      btn.classList.toggle('from-brand', isActive);
+      btn.classList.toggle('to-brand2', isActive);
+      btn.classList.toggle('text-bg', isActive);
+      btn.classList.toggle('shadow-soft', isActive);
+      btn.classList.toggle('text-muted', !isActive);
+      btn.classList.toggle('hover:text-text', !isActive);
+      btn.classList.toggle('hover:bg-white/5', !isActive);
+    });
+
+    projectCards.forEach((card) => {
+      const matches = selected === 'All' || card.dataset.projectTool === selected;
+      card.classList.toggle('is-hidden', !matches);
+    });
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filterBtn || 'All');
+    });
+  });
+
+  // Hero 3D Tool Icons jump & filter smoothly
+  document.querySelectorAll<HTMLElement>('[data-jump-filter]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const filter = link.dataset.jumpFilter;
+      if (filter) applyFilter(filter);
+    });
+  });
+
+  // Case Study Dialogs
+  document.querySelectorAll<HTMLButtonElement>('[data-open-case]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.openCase;
+      const modal = document.getElementById(`case-modal-${id}`) as HTMLDialogElement | null;
+      modal?.showModal();
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('dialog.custom-modal').forEach((dialog) => {
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.querySelectorAll('[data-close-modal]').forEach((closeBtn) => {
+      closeBtn.addEventListener('click', () => dialog.close());
+    });
+  });
+</script>
