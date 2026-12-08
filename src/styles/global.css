@@ -93,6 +93,7 @@
 .float-delay-3 { animation-delay: 1.4s; }
 .float-delay-4 { animation-delay: 2.1s; }
 .float-delay-5 { animation-delay: 2.8s; }
+.float-delay-6 { animation-delay: 3.5s; }
 
 .avatar-conic {
   background: conic-gradient(from 0deg, #7c9cff, #6ee7ff, #3b82f6, #7c9cff);
